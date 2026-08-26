@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-main: #070A0E;
+    --bg-card: rgba(13, 19, 27, 0.75);
+    --bg-card-hover: rgba(20, 30, 42, 0.85);
+    --bg-panel: #0E1520;
+    --bg-panel-2: #141E2B;
+    
+    --cyan: #57E8C9;
+    --cyan-glow: rgba(87, 232, 201, 0.35);
+    --cyan-dim: rgba(87, 232, 201, 0.15);
+    
+    --copper: #E58E4E;
+    --copper-glow: rgba(229, 142, 78, 0.35);
+    --copper-dim: rgba(229, 142, 78, 0.15);
+    
+    --gold: #F5C042;
+    --purple: #9D7BFF;
+    --purple-glow: rgba(157, 123, 255, 0.35);
+    
+    --text-high: #EDF4F8;
+    --text-muted: #8E9EA9;
+    --text-dark: #505F6C;
+    
+    --border-dim: rgba(237, 244, 248, 0.08);
+    --border-bright: rgba(87, 232, 201, 0.3);
+    
+    --rail-width: 58px;
+    --font-sans: 'Inter', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-high);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  #root {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    display: block;
+    border: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070A0E;
+}
+::-webkit-scrollbar-thumb {
+  background: #1C2735;
+  border-radius: 4px;
+  border: 1px solid rgba(87, 232, 201, 0.15);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2D3E54;
+}
+
+/* Typography Helpers */
+.font-heading {
+  font-family: var(--font-heading);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Glassmorphism and Glows */
+.glass-panel {
+  background: rgba(13, 19, 27, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-dim);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(17, 26, 38, 0.85);
+  border-color: rgba(87, 232, 201, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.7), 0 0 20px -4px rgba(87, 232, 201, 0.15);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 25px -4px var(--cyan-glow);
+}
+.glow-copper {
+  box-shadow: 0 0 25px -4px var(--copper-glow);
+}
+.glow-text-cyan {
+  text-shadow: 0 0 12px rgba(87, 232, 201, 0.5);
+}
+.glow-text-copper {
+  text-shadow: 0 0 12px rgba(229, 142, 78, 0.5);
+}
+
+/* Scanline / Grid background overlay */
+.cyber-grid {
+  background-image: 
+    linear-gradient(to right, rgba(237, 244, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 244, 248, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.cyber-dots {
+  background-image: radial-gradient(circle at 1px 1px, rgba(237, 244, 248, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Cyber Border Animation */
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(87, 232, 201, 0.2); }
+  50% { border-color: rgba(229, 142, 78, 0.4); }
+}
+
+.animate-border-glow {
+  animation: borderGlow 6s ease-in-out infinite;
+}
+
+/* Pulse Glow */
+@keyframes pulseSlow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+.animate-pulse-slow {
+  animation: pulseSlow 8s ease-in-out infinite;
+}
+
+/* Matrix Code Scan */
+@keyframes matrixScan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+/* Cursor hiding on fine pointer */
+@media (pointer: fine) {
+  .custom-cursor-active {
+    cursor: none !important;
+  }
+  .custom-cursor-active a, 
+  .custom-cursor-active button, 
+  .custom-cursor-active input, 
+  .custom-cursor-active textarea,
+  .custom-cursor-active [role="button"] {
+    cursor: none !important;
+  }
+}
