@@ -96,11 +96,10 @@ export default function Navbar({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled
           ? 'bg-[#070A0E]/85 backdrop-blur-xl border-b border-[#1A2636] py-3.5 shadow-2xl'
           : 'bg-transparent py-5'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
 
@@ -113,10 +112,12 @@ export default function Navbar({
           data-cursor="HOME"
         >
           <div className="w-8 h-8 rounded bg-gradient-to-br from-[#57E8C9] to-[#E58E4E] p-[1px] flex items-center justify-center shadow-[0_0_12px_rgba(87,232,201,0.3)] group-hover:scale-105 transition-transform">
-            <div className="w-full h-full bg-[#070A0E] rounded flex items-center justify-center">
-              <span className="font-mono text-xs font-bold text-[#57E8C9] tracking-tighter">
-                YS
-              </span>
+            <div className="w-full h-full bg-[#070A0E] rounded overflow-hidden">
+              <img
+                src="/profile.png"
+                alt="Yashraj Kumar Sahu"
+                className="w-full h-full object-cover object-center"
+              />
             </div>
           </div>
 
@@ -141,11 +142,10 @@ export default function Navbar({
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
                 onMouseEnter={() => soundFx.playHover()}
-                className={`px-3 py-1.5 rounded-md font-mono text-xs tracking-wider transition-all duration-200 relative ${
-                  isActive
+                className={`px-3 py-1.5 rounded-md font-mono text-xs tracking-wider transition-all duration-200 relative ${isActive
                     ? 'text-[#57E8C9] font-semibold bg-[#57E8C9]/10'
                     : 'text-[#8E9EA9] hover:text-[#EDF4F8] hover:bg-[#141E2B]/50'
-                }`}
+                  }`}
                 data-cursor="NAV"
               >
                 {link.label}
@@ -180,11 +180,10 @@ export default function Navbar({
           <button
             onClick={toggleSound}
             onMouseEnter={() => soundFx.playHover()}
-            className={`p-2 rounded-md border transition-all ${
-              isMuted
+            className={`p-2 rounded-md border transition-all ${isMuted
                 ? 'bg-[#0E1520] border-[#1E2D3E] text-[#505F6C] hover:text-[#8E9EA9]'
                 : 'bg-[#57E8C9]/10 border-[#57E8C9]/40 text-[#57E8C9] shadow-[0_0_10px_rgba(87,232,201,0.2)]'
-            }`}
+              }`}
             title={
               isMuted
                 ? 'Unmute UI Sound FX'
@@ -220,11 +219,10 @@ export default function Navbar({
           {/* Mobile Sound */}
           <button
             onClick={toggleSound}
-            className={`p-2 rounded-md border ${
-              isMuted
+            className={`p-2 rounded-md border ${isMuted
                 ? 'border-[#1E2D3E] text-[#505F6C]'
                 : 'border-[#57E8C9]/40 text-[#57E8C9]'
-            }`}
+              }`}
             aria-label="Toggle sound"
           >
             {isMuted ? (
@@ -296,11 +294,10 @@ export default function Navbar({
                   onClick={(e) =>
                     handleNavClick(e, link.href)
                   }
-                  className={`py-2 px-3 rounded font-mono text-sm transition-all ${
-                    isActive
+                  className={`py-2 px-3 rounded font-mono text-sm transition-all ${isActive
                       ? 'text-[#57E8C9] bg-[#57E8C9]/10'
                       : 'text-[#8E9EA9] hover:text-[#57E8C9] hover:bg-[#141E2B]'
-                  }`}
+                    }`}
                 >
                   {link.label}
                 </a>

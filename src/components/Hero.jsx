@@ -130,18 +130,18 @@ export default function Hero({ onOpenResume, onOpenCertificate }) {
             </div>
           </div>
 
-{/* Professional Bio */}
-<p className="text-base sm:text-lg text-[#8E9EA9] max-w-2xl leading-relaxed">
-  I’m a Computer Science & Engineering student focused on building
-  <strong className="text-[#EDF4F8] font-semibold">
-    {' '}clean, practical software
-  </strong>{' '}
-  through hands-on projects. I enjoy developing responsive web
-  experiences while strengthening my foundations in
-  <strong className="text-[#E58E4E]">
-    {' '}programming, problem solving, and databases.
-  </strong>
-</p>
+          {/* Professional Bio */}
+          <p className="text-base sm:text-lg text-[#8E9EA9] max-w-2xl leading-relaxed">
+            I’m a Computer Science & Engineering student focused on building
+            <strong className="text-[#EDF4F8] font-semibold">
+              {' '}clean, practical software
+            </strong>{' '}
+            through hands-on projects. I enjoy developing responsive web
+            experiences while strengthening my foundations in
+            <strong className="text-[#E58E4E]">
+              {' '}programming, problem solving, and databases.
+            </strong>
+          </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-wrap items-center gap-3.5 pt-2">
@@ -247,11 +247,10 @@ export default function Hero({ onOpenResume, onOpenCertificate }) {
                 soundFx.playClick();
                 setActiveTab('card');
               }}
-              className={`px-3 py-1.5 rounded-md font-mono text-xs transition-all flex items-center gap-1.5 ${
-                activeTab === 'card'
+              className={`px-3 py-1.5 rounded-md font-mono text-xs transition-all flex items-center gap-1.5 ${activeTab === 'card'
                   ? 'bg-[#57E8C9]/15 text-[#57E8C9] border border-[#57E8C9]/40 font-semibold'
                   : 'bg-[#0E1520] text-[#6B7D90] border border-[#1E2E42] hover:text-[#EDF4F8]'
-              }`}
+                }`}
               data-cursor="CARD"
             >
               <Cpu className="w-3.5 h-3.5" />
@@ -263,11 +262,10 @@ export default function Hero({ onOpenResume, onOpenCertificate }) {
                 soundFx.playClick();
                 setActiveTab('terminal');
               }}
-              className={`px-3 py-1.5 rounded-md font-mono text-xs transition-all flex items-center gap-1.5 ${
-                activeTab === 'terminal'
+              className={`px-3 py-1.5 rounded-md font-mono text-xs transition-all flex items-center gap-1.5 ${activeTab === 'terminal'
                   ? 'bg-[#57E8C9]/15 text-[#57E8C9] border border-[#57E8C9]/40 font-semibold'
                   : 'bg-[#0E1520] text-[#6B7D90] border border-[#1E2E42] hover:text-[#EDF4F8]'
-              }`}
+                }`}
               data-cursor="CLI"
             >
               <TerminalIcon className="w-3.5 h-3.5" />
@@ -294,10 +292,12 @@ export default function Hero({ onOpenResume, onOpenCertificate }) {
 
                 <div className="relative shrink-0">
                   <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-xl bg-gradient-to-br from-[#57E8C9] via-[#E58E4E] to-[#9D7BFF] p-[2px] shadow-[0_0_20px_rgba(87,232,201,0.3)] group-hover:scale-105 transition-transform">
-                    <div className="w-full h-full bg-[#070A0E] rounded-[10px] overflow-hidden flex items-center justify-center">
-                      <span className="font-heading text-2xl font-bold text-[#57E8C9]">
-                        YS
-                      </span>
+                    <div className="w-full h-full bg-[#070A0E] rounded-[10px] overflow-hidden">
+                      <img
+                        src="/profile.png"
+                        alt="Yashraj Kumar Sahu"
+                        className="w-full h-full object-cover object-center"
+                      />
                     </div>
                   </div>
                 </div>
